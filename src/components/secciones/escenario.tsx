@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowUp, Moon, Sun } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, MoonIcon, SunIcon } from "@phosphor-icons/react/ssr";
 import { ENLACE_RESERVA, PROPORCION, SABORES } from "@/lib/sabores";
-import { claseBoton, iconoGira, iconoSube } from "@/lib/boton";
+import { claseBoton, iconoSube } from "@/lib/boton";
 import { TalonFlecha } from "@/components/ui/talon-flecha";
 
 /** Alto de la pista de scroll: 600 vh ≈ 30 vh por cada segundo de video. */
@@ -240,7 +240,7 @@ export function Escenario() {
         {/* Lienzo: en horizontal ocupa toda la pantalla; en vertical es una ventana 3:2 entre el titular y los botones. */}
         <div
           ref={lienzoRef}
-          className="absolute inset-0 portrait:relative portrait:inset-auto portrait:order-2 portrait:aspect-[3/2] portrait:max-h-[44svh] portrait:w-full portrait:shrink-0"
+          className="absolute inset-0 portrait:relative portrait:inset-auto portrait:order-2 portrait:aspect-[3/2] portrait:max-h-[44svh] portrait:w-full portrait:shrink-0 bajo:max-h-[30svh]"
         >
           {/* Fotos fijas por tramo (respaldo) */}
           {FOTOS.map((f, i) => (
@@ -367,7 +367,7 @@ export function Escenario() {
           className="pointer-events-none absolute left-0 top-0 flex max-w-[46rem] flex-col px-margen pt-[max(18svh,6rem)] [&_a]:pointer-events-auto [&_button]:pointer-events-auto portrait:contents"
         >
           <div
-            className="capa revelar duration-500 portrait:order-1 portrait:px-margen portrait:pb-6 portrait:pt-24"
+            className="capa revelar duration-500 portrait:order-1 portrait:px-margen portrait:pb-6 portrait:pt-24 bajo:pb-4 bajo:pt-20"
             // Como en el reel: con una copa iluminada el titular se aparta y manda la tarjeta del sabor.
             style={{ opacity: enHero && !(noche && activa !== null) ? 1 : 0 }}
           >
@@ -380,16 +380,16 @@ export function Escenario() {
           </div>
 
           <div
-            className="capa mt-6 flex flex-col gap-5 duration-500 portrait:order-3 portrait:mt-auto portrait:px-margen portrait:pb-16 portrait:pt-6"
+            className="capa mt-6 flex flex-col gap-5 duration-500 portrait:order-3 portrait:mt-auto portrait:px-margen portrait:pb-16 portrait:pt-6 bajo:gap-3 bajo:pb-12 bajo:pt-4"
             style={{ opacity: enHero ? 1 : 0 }}
           >
             <p
-              className="capa max-w-[34ch] text-lg text-foreground/95 duration-300"
+              className="capa max-w-[34ch] text-lg text-foreground/95 duration-300 bajo:text-base"
               style={{ opacity: noche && activa !== null ? 0 : 1 }}
             >
               Cuatro sabores del Egeo, servidos en la terraza frente al mar.
             </p>
-            <div className="flex flex-wrap gap-4 max-sm:flex-col max-sm:items-stretch">
+            <div className="flex flex-wrap gap-4 max-sm:flex-col max-sm:items-stretch bajo:gap-3">
               <BotonReservar />
               <button
                 type="button"
@@ -399,7 +399,7 @@ export function Escenario() {
                 }}
                 className={claseBoton("linea")}
               >
-                {noche ? <Sun className={iconoGira} aria-hidden="true" /> : <Moon className={iconoGira} aria-hidden="true" />}
+                {noche ? <SunIcon weight="light" className={iconoSube} aria-hidden="true" /> : <MoonIcon weight="light" className={iconoSube} aria-hidden="true" />}
                 {noche ? "Ver de día" : "Ver de noche"}
               </button>
             </div>
@@ -409,7 +409,7 @@ export function Escenario() {
             >
               Pasa el cursor sobre la terraza: se hace de noche.
             </p>
-            <p className="text-sm text-foreground/90 pointer-fine:hidden">Toca una copa para iluminarla.</p>
+            <p className="text-sm text-foreground/90 pointer-fine:hidden bajo:hidden">Toca una copa para iluminarla.</p>
           </div>
         </div>
 
@@ -420,7 +420,7 @@ export function Escenario() {
           style={{ opacity: enHero ? 1 : 0 }}
         >
           Baja: el scroll mueve el video
-          <ArrowDown className="size-4" />
+          <ArrowDownIcon weight="light" className="size-4" aria-hidden="true" />
         </p>
 
         {/* Riel de capítulos (idea de los indicadores de progreso de 21st.dev, hecho a mano con los tokens) */}
@@ -476,15 +476,16 @@ export function Escenario() {
           </p>
         </Capitulo>
 
-        <Capitulo visible={capitulo === "museo"} numero="04" ancho="max-w-none">
+        <Capitulo visible={capitulo === "museo"} numero="04" ancho="max-w-none" arribaEnVertical>
           <h2 className="text-[clamp(2.75rem,1rem+7.6vw,11rem)] leading-[0.9] italic tracking-[-0.025em]">
             Pasa a la mesa.
           </h2>
         </Capitulo>
-        {/* 04 · Museo: como en el reel, lo práctico arriba a la izquierda y el título gigante abajo, sobre el marco */}
+        {/* 04 · Museo: como en el reel, lo práctico arriba a la izquierda y el título gigante abajo, sobre el marco.
+            En el celular vertical se invierte (título arriba, lo práctico debajo del cuadro) para no tapar el cuadro. */}
         <div
           inert={capitulo !== "museo"}
-          className="capa revelar pointer-events-none absolute inset-x-0 top-0 px-margen pt-24 [&_a]:pointer-events-auto [&_button]:pointer-events-auto landscape:pt-[max(14svh,6rem)]"
+          className="capa revelar pointer-events-none absolute inset-x-0 top-0 px-margen pt-24 [&_a]:pointer-events-auto [&_button]:pointer-events-auto landscape:pt-[max(14svh,6rem)] portrait:top-auto portrait:bottom-0 portrait:pt-0 portrait:pb-12"
           style={{
             opacity: capitulo === "museo" ? 1 : 0,
             transform: capitulo === "museo" ? "translateY(0px)" : "translateY(-12px)",
@@ -497,14 +498,15 @@ export function Escenario() {
             <p className="text-lg text-foreground/95">
               Escríbenos por WhatsApp con el día y cuántas personas son.
             </p>
-            <div className="mt-6 flex flex-wrap gap-4 max-sm:flex-col max-sm:items-stretch">
+            {/* En el celular bajo, «Volver» queda como botón cuadrado de ícono junto a «Reservar» (su nombre sigue en sr-only). */}
+            <div className="mt-6 flex flex-wrap gap-4 max-sm:flex-col max-sm:items-stretch portrait:mt-4 bajo:flex-row! bajo:flex-nowrap bajo:gap-3 bajo:[&>a]:flex-1">
               <BotonReservar />
-              <button type="button" onClick={volverAlInicio} className={claseBoton("linea")}>
-                <ArrowUp className={iconoSube} aria-hidden="true" />
-                Volver a los sabores
+              <button type="button" onClick={volverAlInicio} className={`${claseBoton("linea")} bajo:w-12 bajo:shrink-0 bajo:px-0`}>
+                <ArrowUpIcon weight="light" className={iconoSube} aria-hidden="true" />
+                <span className="bajo:sr-only">Volver a los sabores</span>
               </button>
             </div>
-            <p className="mt-6 border-t border-foreground/25 pt-3 text-sm text-muted-foreground">
+            <p className="mt-6 border-t border-foreground/25 pt-3 text-sm text-muted-foreground portrait:mt-4">
               [Horario real aquí] · [Dirección real aquí]
             </p>
           </div>
@@ -518,17 +520,21 @@ function Capitulo({
   visible,
   numero,
   ancho = "max-w-[40rem]",
+  arribaEnVertical = false,
   children,
 }: {
   visible: boolean;
   numero: string;
   ancho?: string;
+  /** En el celular vertical el título va arriba y lo práctico abajo del cuadro, como el hero. */
+  arribaEnVertical?: boolean;
   children: React.ReactNode;
 }) {
+  const vertical = arribaEnVertical ? "portrait:top-0 portrait:bottom-auto portrait:pt-24 portrait:pb-0 bajo:pt-20" : "portrait:pb-8";
   return (
     <div
       inert={!visible}
-      className="capa revelar pointer-events-none absolute inset-x-0 bottom-0 px-margen pb-10 duration-500 [&_a]:pointer-events-auto [&_button]:pointer-events-auto landscape:pb-[10svh] portrait:pb-8"
+      className={`capa revelar pointer-events-none absolute inset-x-0 bottom-0 px-margen pb-10 duration-500 [&_a]:pointer-events-auto [&_button]:pointer-events-auto landscape:pb-[10svh] ${vertical}`}
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0px)" : "translateY(16px)",
@@ -550,7 +556,7 @@ function Capitulo({
 function BotonReservar() {
   return (
     <a href={ENLACE_RESERVA} target="_blank" rel="noopener noreferrer" className={claseBoton("crema", "grande", { talon: true })}>
-      Reservar mesa
+      <span className="flex-1 text-center">Reservar mesa</span>
       <TalonFlecha />
       <span className="sr-only"> (abre WhatsApp en otra pestaña)</span>
     </a>

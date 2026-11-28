@@ -6,7 +6,8 @@
  * - Material: Raycast «Download». El botón crema tiene luz arriba y sombra abajo por dentro, como un mármol pulido;
  *   debajo, un resplandor tibio del dorado del farol (#D9A35B), no una sombra negra.
  * - Talón: la flecha vive en su propio compartimento, separado por un filete, como el talón de una invitación.
- *   Al pasar el mouse la flecha sale por la esquina y entra otra (solo transform).
+ *   Al pasar el mouse la flecha se asoma 2 px hacia la esquina (movimiento.md §5.3).
+ * - Íconos: Phosphor peso light, de línea fina (taste y ui-ux-pro-max), en lugar de Lucide.
  * - Rechazado: píldoras redondas, vidrio, degradados. Rompen la identidad que ya está publicada.
  *
  * Movimiento (Apple, «Designing Fluid Interfaces» + movimiento.md de Webkit Pro):
@@ -19,7 +20,7 @@ type Variante = "crema" | "linea";
 type Tamano = "grande" | "chico";
 
 const base =
-  "group/boton relative inline-flex select-none items-center justify-center gap-2.5 rounded-[2px] text-sm font-semibold tracking-[0.01em] " +
+  "group/boton relative inline-flex select-none items-center whitespace-nowrap justify-center gap-2.5 rounded-[2px] text-sm font-semibold tracking-[0.01em] " +
   "touch-manipulation [-webkit-tap-highlight-color:transparent] " +
   "transition-[transform,scale,background-color,border-color,color,box-shadow] duration-150 ease-salida " +
   "active:scale-[0.97] active:duration-[120ms] motion-reduce:active:scale-100 " +
@@ -53,10 +54,6 @@ export function claseBoton(variante: Variante, tamano: Tamano = "grande", { talo
     .join(" ");
 }
 
-/** Para el ícono «subir»: sube 2 px al pasar el mouse. */
+/** Íconos dentro de un botón (luna, sol, subir): línea fina, y al pasar el mouse suben 2 px. */
 export const iconoSube =
-  "size-4 shrink-0 transition-transform duration-200 ease-salida pointer-fine:motion-safe:group-hover/boton:-translate-y-0.5";
-
-/** Luna y sol del botón de noche: giran un poco al pasar el mouse, como si los moviera la brisa. */
-export const iconoGira =
-  "size-4 shrink-0 transition-transform duration-200 ease-salida pointer-fine:motion-safe:group-hover/boton:-rotate-12";
+  "size-[18px] shrink-0 transition-transform duration-200 ease-salida pointer-fine:motion-safe:group-hover/boton:-translate-y-0.5";

@@ -3,6 +3,9 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Celular bajo (iPhone SE y parecidos): vertical y hasta 800 px de alto. Ahí se aprietan espacios para que
+   titular, cuadro y botones quepan sin encimarse. */
+@custom-variant bajo (@media (orientation: portrait) and (max-height: 800px));
 
 @theme inline {
   --color-background: var(--background);
