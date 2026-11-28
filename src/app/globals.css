@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-text);
+  --font-body: var(--font-text);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Meltemi: noche azul del Egeo, crema de mármol y el dorado del farol.
+   fondo #0E1420 · texto #F2EBDD · acento #D9A35B · neutro #1A2233 (contraste medido con contraste.mjs) */
+:root {
+  --background: oklch(19.2% 0.026 264);
+  --foreground: oklch(94.2% 0.020 85);
+  --card: oklch(25.3% 0.034 265);
+  --card-foreground: oklch(94.2% 0.020 85);
+  --popover: oklch(25.3% 0.034 265);
+  --popover-foreground: oklch(94.2% 0.020 85);
+  --primary: oklch(94.2% 0.020 85);
+  --primary-foreground: oklch(19.2% 0.026 264);
+  /* Crema del botón principal al pasar el mouse: el primario #F2EBDD aclarado (L 94.2 → 98), mismo tono. #FCF8F0, texto #0E1420 sobre él: 17.4:1 (contraste.mjs) */
+  --primary-hover: oklch(98% 0.012 85);
+  --secondary: oklch(25.3% 0.034 265);
+  --secondary-foreground: oklch(94.2% 0.020 85);
+  --muted: oklch(25.3% 0.034 265);
+  --muted-foreground: oklch(76.6% 0.019 81);
+  --accent: oklch(75.2% 0.110 73);
+  --accent-foreground: oklch(19.2% 0.026 264);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(32.1% 0.036 265);
+  --input: oklch(32.1% 0.036 265);
+  --ring: oklch(75.2% 0.110 73);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.3125rem;
+  --sidebar: oklch(25.3% 0.034 265);
+  --sidebar-foreground: oklch(94.2% 0.020 85);
+  --sidebar-primary: oklch(94.2% 0.020 85);
+  --sidebar-primary-foreground: oklch(19.2% 0.026 264);
+  --sidebar-accent: oklch(32.1% 0.036 265);
+  --sidebar-accent-foreground: oklch(94.2% 0.020 85);
+  --sidebar-border: oklch(32.1% 0.036 265);
+  --sidebar-ring: oklch(75.2% 0.110 73);
+}
+
+/* Escala de webkit-pro: letra de 16 a 18 px entre pantallas de 375 y 1440 px,
+   cada paso ×1.2 → ×1.25. Espacios en múltiplos de 4 px. */
+@theme {
+  --text-xs: clamp(0.6944rem, 0.6854rem + 0.0384vw, 0.72rem);
+  --text-xs--line-height: 1.6;
+  --text-sm: clamp(0.8333rem, 0.8099rem + 0.1002vw, 0.9rem);
+  --text-sm--line-height: 1.6;
+  --text-base: clamp(1rem, 0.956rem + 0.1878vw, 1.125rem);
+  --text-base--line-height: 1.6;
+  --text-lg: clamp(1.2rem, 1.1274rem + 0.3099vw, 1.4063rem);
+  --text-lg--line-height: 1.5;
+  --text-xl: clamp(1.44rem, 1.3281rem + 0.4775vw, 1.7578rem);
+  --text-xl--line-height: 1.35;
+  --text-2xl: clamp(1.728rem, 1.5628rem + 0.705vw, 2.1973rem);
+  --text-2xl--line-height: 1.2;
+  --text-3xl: clamp(2.0736rem, 1.8366rem + 1.0111vw, 2.7466rem);
+  --text-3xl--line-height: 1.2;
+  --text-4xl: clamp(2.4883rem, 2.1556rem + 1.4196vw, 3.4332rem);
+  --text-4xl--line-height: 1.1;
+  /* Titular de cartel: solo el h1 y «Pasa a la mesa.» */
+  --text-cartel: clamp(3rem, 1.8rem + 5.2vw, 6.5rem);
+  --text-cartel--line-height: 0.95;
+
+  --spacing: 0.25rem;
+  --spacing-margen: clamp(1.25rem, 0.6338rem + 2.6291vw, 3rem);
+  --spacing-bloque: clamp(2rem, 1.2958rem + 3.0047vw, 4rem);
+  --spacing-seccion: clamp(4rem, 2.5915rem + 6.0094vw, 8rem);
+
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-cambio: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-body;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Capas del hero y del escenario: solo opacidad, con la curva de salida. */
+.capa {
+  transition-property: opacity;
+  transition-timing-function: var(--ease-salida);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capa,
+  .revelar {
+    transition-duration: 200ms !important;
+  }
+  .revelar {
+    transform: none !important;
+  }
+}
