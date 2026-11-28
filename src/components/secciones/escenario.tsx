@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowUp, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowDown, ArrowUp, Moon, Sun } from "lucide-react";
 import { ENLACE_RESERVA, PROPORCION, SABORES } from "@/lib/sabores";
-import { claseBoton, iconoDesliza, iconoSube } from "@/lib/boton";
+import { claseBoton, iconoGira, iconoSube } from "@/lib/boton";
+import { TalonFlecha } from "@/components/ui/talon-flecha";
 
 /** Alto de la pista de scroll: 600 vh ≈ 30 vh por cada segundo de video. */
 const ALTO_PISTA_VH = 600;
@@ -197,6 +198,11 @@ export function Escenario() {
 
   const alMover = (e: React.PointerEvent) => {
     if (!enHero || e.pointerType === "touch") return;
+    // Sobre un botón o enlace no se abre la tarjeta del sabor: taparía la acción que la persona va a tocar.
+    if ((e.target as Element).closest("a, button:not([data-copa])")) {
+      setActiva(null);
+      return;
+    }
     setNoche(true);
     setActiva(copaCercana(e.clientX));
   };
@@ -311,6 +317,7 @@ export function Escenario() {
                   type="button"
                   aria-pressed={noche && activa === i}
                   aria-label={`Iluminar ${s.nombre}`}
+                  data-copa
                   onClick={() => {
                     setNoche(true);
                     setActiva(i);
@@ -386,14 +393,13 @@ export function Escenario() {
               <BotonReservar />
               <button
                 type="button"
-                aria-pressed={noche}
                 onClick={() => {
                   setNoche((n) => !n);
                   setActiva(null);
                 }}
                 className={claseBoton("linea")}
               >
-                {noche ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
+                {noche ? <Sun className={iconoGira} aria-hidden="true" /> : <Moon className={iconoGira} aria-hidden="true" />}
                 {noche ? "Ver de día" : "Ver de noche"}
               </button>
             </div>
@@ -543,9 +549,9 @@ function Capitulo({
 /** La acción principal: abre WhatsApp en otra pestaña con el mensaje listo. */
 function BotonReservar() {
   return (
-    <a href={ENLACE_RESERVA} target="_blank" rel="noopener noreferrer" className={claseBoton("crema")}>
+    <a href={ENLACE_RESERVA} target="_blank" rel="noopener noreferrer" className={claseBoton("crema", "grande", { talon: true })}>
       Reservar mesa
-      <ArrowUpRight className={iconoDesliza} aria-hidden="true" />
+      <TalonFlecha />
       <span className="sr-only"> (abre WhatsApp en otra pestaña)</span>
     </a>
   );

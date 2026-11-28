@@ -1,5 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
-import { claseBoton, iconoDesliza } from "@/lib/boton";
+import { claseBoton } from "@/lib/boton";
+import { TalonFlecha } from "@/components/ui/talon-flecha";
 import { ENLACE_RESERVA } from "@/lib/sabores";
 
 export function Barra() {
@@ -27,10 +27,10 @@ export function Barra() {
             href={ENLACE_RESERVA}
             target="_blank"
             rel="noopener noreferrer"
-            className={claseBoton("crema", "chico")}
+            className={claseBoton("crema", "chico", { talon: true })}
           >
             Reservar mesa
-            <ArrowUpRight className={iconoDesliza} aria-hidden="true" />
+            <TalonFlecha tamano="chico" />
             <span className="sr-only"> (abre WhatsApp en otra pestaña)</span>
           </a>
         </div>
